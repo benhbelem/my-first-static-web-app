@@ -5,13 +5,85 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="styles.css">
-  <title>Vanilla JavaScript App</title>
+  <title>Package Price Scanner</title>
 </head>
 
 <body>
   <main>
-    <h1>Vanilla JavaScript App</h1>
+    <h1>Package Price Scanner</h1>
+    <p class="subtitle">Scan a package's barcode to look up its manufacture price.</p>
+
+    <section id="scanner-section" class="card">
+      <div id="reader"></div>
+      <p id="camera-status" class="status"></p>
+      <div class="scanner-controls">
+        <button id="start-btn">Start Camera</button>
+        <button id="stop-btn" hidden>Stop Camera</button>
+      </div>
+      <form id="manual-form">
+        <label for="manual-barcode">Or enter barcode manually</label>
+        <div class="manual-row">
+          <input id="manual-barcode" name="manual-barcode" inputmode="numeric" autocomplete="off"
+            placeholder="e.g. 012345678905">
+          <button type="submit">Look Up</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="result-section" class="card" hidden>
+      <h2>Result</h2>
+      <p>Barcode: <strong id="result-barcode"></strong></p>
+
+      <div id="found-panel" hidden>
+        <p>Product: <strong id="result-name"></strong></p>
+        <p>Manufacture price: <strong id="result-price"></strong></p>
+        <div class="button-row">
+          <button id="edit-btn">Edit</button>
+          <button id="delete-btn" class="danger">Delete</button>
+        </div>
+      </div>
+
+      <form id="save-form" hidden>
+        <p id="not-found-msg" class="status">No price on file for this barcode yet. Add one below.</p>
+        <label for="save-name">Product name</label>
+        <input id="save-name" name="save-name" required>
+        <label for="save-price">Manufacture price</label>
+        <input id="save-price" name="save-price" type="number" step="0.01" min="0" required>
+        <div class="button-row">
+          <button type="submit">Save</button>
+          <button type="button" id="cancel-save">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="db-section" class="card">
+      <h2>Saved Products (<span id="db-count">0</span>)</h2>
+      <div class="db-actions">
+        <button id="export-btn">Export JSON</button>
+        <label class="file-btn">Import JSON
+          <input type="file" id="import-input" accept="application/json" hidden>
+        </label>
+        <button id="clear-btn" class="danger">Clear All</button>
+      </div>
+      <div class="table-wrap">
+        <table id="db-table">
+          <thead>
+            <tr>
+              <th>Barcode</th>
+              <th>Product</th>
+              <th>Manufacture Price</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="db-body"></tbody>
+        </table>
+        <p id="db-empty" class="status">No products saved yet.</p>
+      </div>
+    </section>
   </main>
+
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="app.js"></script>
 </body>
 
 </html>
