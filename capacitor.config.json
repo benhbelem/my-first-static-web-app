@@ -1,0 +1,8 @@
+{
+  "appId": "com.benhbelem.packagepricescanner",
+  "appName": "Package Price Scanner",
+  "webDir": "src",
+  "android": {
+    "allowMixedContent": false
+  }
+}

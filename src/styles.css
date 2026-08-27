@@ -1,21 +1,171 @@
 * {
   font-family: Arial, Helvetica, sans-serif;
+  box-sizing: border-box;
 }
 
 html, body {
   margin: 0;
   border: 0;
   padding: 0;
-  background-color: #fff;
+  background-color: #f4f5f7;
 }
 
 main {
   margin: auto;
-  width: 50%;
+  max-width: 640px;
   padding: 20px;
 }
 
 main > h1 {
   text-align: center;
-  font-size: 3.5em;
+  font-size: 2.2em;
+  margin-bottom: 0.2em;
+}
+
+.subtitle {
+  text-align: center;
+  color: #555;
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+#reader {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.status {
+  text-align: center;
+  color: #555;
+  font-size: 0.95em;
+  min-height: 1.2em;
+}
+
+.scanner-controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+#manual-form {
+  margin-top: 16px;
+}
+
+#manual-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.9em;
+  color: #333;
+}
+
+.manual-row {
+  display: flex;
+  gap: 8px;
+}
+
+.manual-row input {
+  flex: 1;
+}
+
+input, select {
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1em;
+  width: 100%;
+}
+
+label {
+  display: block;
+  margin: 10px 0 4px;
+  font-size: 0.9em;
+  color: #333;
+}
+
+button {
+  padding: 8px 16px;
+  border: 1px solid #0066cc;
+  background: #0066cc;
+  color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.95em;
+}
+
+button:hover {
+  background: #0052a3;
+}
+
+button.danger {
+  background: #c0392b;
+  border-color: #c0392b;
+}
+
+button.danger:hover {
+  background: #a5281b;
+}
+
+.file-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border: 1px solid #0066cc;
+  background: #0066cc;
+  color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.95em;
+}
+
+.file-btn:hover {
+  background: #0052a3;
+}
+
+.button-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.db-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  text-align: left;
+  padding: 8px 6px;
+  border-bottom: 1px solid #eee;
+  font-size: 0.9em;
+}
+
+th {
+  color: #333;
+  border-bottom: 2px solid #ddd;
+}
+
+#db-empty {
+  margin-top: 10px;
 }
