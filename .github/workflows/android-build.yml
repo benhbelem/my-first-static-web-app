@@ -16,6 +16,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -44,3 +46,13 @@ jobs:
         with:
           name: package-price-scanner-debug-apk
           path: android/app/build/outputs/apk/debug/*.apk
+
+      - name: Publish APK as a GitHub Release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "android-build-${{ github.run_number }}" \
+            android/app/build/outputs/apk/debug/*.apk \
+            --repo "${{ github.repository }}" \
+            --title "Android debug build #${{ github.run_number }}" \
+            --notes "Automated debug APK build from commit ${{ github.sha }}."
