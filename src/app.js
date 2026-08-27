@@ -35,6 +35,18 @@
   var scanning = false;
   var currentBarcode = null;
 
+  var NATIVE_BARCODE_FORMATS = [
+    "EAN_13", "EAN_8", "UPC_A", "UPC_E", "CODE_128", "CODE_39", "CODE_93", "ITF", "CODABAR", "QR_CODE"
+  ];
+
+  function isNative() {
+    return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  }
+
+  function getBarcodeScannerPlugin() {
+    return window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.BarcodeScanner;
+  }
+
   // ---------- Persistence ----------
 
   function loadDB() {
@@ -190,7 +202,49 @@
     showResult(decodedText);
   }
 
+  function startNativeScan() {
+    var BarcodeScanner = getBarcodeScannerPlugin();
+    if (!BarcodeScanner) {
+      cameraStatus.textContent = "Barcode scanner plugin is unavailable. Use manual entry below.";
+      return;
+    }
+
+    cameraStatus.textContent = "Opening scanner...";
+
+    BarcodeScanner.isGoogleBarcodeScannerModuleAvailable()
+      .then(function (result) {
+        if (result && result.available === false) {
+          cameraStatus.textContent = "Installing scanner module, please try again shortly...";
+          return BarcodeScanner.installGoogleBarcodeScannerModule().then(function () {
+            return Promise.reject(new Error("module-installing"));
+          });
+        }
+        return BarcodeScanner.scan({ formats: NATIVE_BARCODE_FORMATS });
+      })
+      .then(function (result) {
+        cameraStatus.textContent = "";
+        var barcodes = result && result.barcodes ? result.barcodes : [];
+        if (barcodes.length > 0) {
+          var value = barcodes[0].rawValue || barcodes[0].displayValue;
+          if (value) {
+            onScanSuccess(value);
+            return;
+          }
+        }
+        cameraStatus.textContent = "No barcode detected. Try again or enter it manually.";
+      })
+      .catch(function (err) {
+        if (err && err.message === "module-installing") return;
+        cameraStatus.textContent = "Scan cancelled or failed. Use manual entry below.";
+      });
+  }
+
   function startScanning() {
+    if (isNative()) {
+      startNativeScan();
+      return;
+    }
+
     if (typeof Html5Qrcode === "undefined") {
       cameraStatus.textContent = "Camera scanner library failed to load. Use manual entry below.";
       return;
@@ -300,6 +354,12 @@
   });
 
   // ---------- Init ----------
+
+  if (isNative()) {
+    readerEl.hidden = true;
+    stopBtn.hidden = true;
+    startBtn.textContent = "Scan Barcode";
+  }
 
   renderTable();
 })();
